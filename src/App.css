@@ -1,38 +1,212 @@
-.App {
-  text-align: center;
+/* src/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --color-parchment: #f0e2c0;
+  --color-ink-dark: #4a3c28;
+  --color-gold: #ffd700;
+  --color-gold-glow: rgba(255, 215, 0, 0.6);
+  --font-titles: 'Cinzel Decorative', cursive;
+  --font-body: 'Lora', serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  margin: 0;
+  /* Dark background outside mobile view */
+  background-color: #2c2c2c;
+  font-family: var(--font-body);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app-container {
+  max-width: 480px;
+  /* Restrict to mobile width */
+  margin: 0 auto;
   min-height: 100vh;
+  /* !!! IMPORTANT: Replace with your actual asset path !!! */
+  background-image: url('./assets/parchment_bg.png');
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* --- Header --- */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* !!! IMPORTANT: Replace with your actual asset path !!! */
+  background: url('./assets/parchment_bg.png');
+  background-position: top;
+  padding: 15px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  border-bottom: 2px dashed var(--color-ink-dark);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.App-link {
-  color: #61dafb;
+.compass-icon {
+  width: 60px;
+  height: 60px;
+  margin-right: 15px;
+  /* !!! IMPORTANT: Replace with your actual asset path !!! */
+  background-image: url('./assets/compass_icon.png');
+  background-size: cover;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.header-title {
+  font-family: var(--font-titles);
+  color: var(--color-ink-dark);
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+/* --- The Scroll Map Container --- */
+.scroll-map {
+  padding: 40px 20px 80px 20px;
+  /* Crucial: Makes list start from bottom of screen */
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+/* --- Sector Headers --- */
+.sector-header {
+  text-align: center;
+  margin: 40px 0 20px 0;
+  padding: 15px;
+  border-top: 3px double var(--color-ink-dark);
+  border-bottom: 3px double var(--color-ink-dark);
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: rotate(-1deg);
+  /* Jaunty ancient feel */
+}
+
+.sector-title {
+  font-family: var(--font-titles);
+  color: var(--color-ink-dark);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.sector-subtitle {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-ink-dark);
+}
+
+/* --- Temple Nodes & The Winding Path --- */
+.node-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 60px;
+  /* Spacing between temples */
+  position: relative;
+  min-height: 100px;
+}
+
+/* The "Snake" effect - alternating Left/Right */
+.node-row.left {
+  justify-content: flex-start;
+}
+
+.node-row.right {
+  justify-content: flex-end;
+  flex-direction: row-reverse;
+}
+
+.temple-node {
+  position: relative;
+  width: 45%;
+  /* Takes up almost half width */
+  text-align: center;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.temple-icon {
+  width: 150px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.temple-name {
+  font-weight: bold;
+  color: var(--color-ink-dark);
+  margin-top: 10px;
+  text-shadow: 0px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+/* --- States --- */
+.node-row.locked .temple-name {
+  color: #777;
+}
+
+.node-row.active .temple-icon {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 15px var(--color-gold-glow));
+}
+
+/* The Marker (Camels/Pilgrim) */
+.active-marker {
+  position: absolute;
+  bottom: 10px;
+  right: -30px;
+  width: 50px;
+  height: auto;
+  z-index: 3;
+}
+
+.node-row.right .active-marker {
+  right: auto;
+  left: -30px;
+}
+
+/* --- CSS connector lines (Simulating the path) --- */
+.node-row::before {
+  content: '';
+  position: absolute;
+  width: 60%;
+  height: 80px;
+  top: 100%;
+  /* Place below current node */
+  border-style: dashed;
+  border-color: #8b6c42;
+  border-width: 3px;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+/* Curve connecting Left node down to Right node */
+.node-row.left::before {
+  left: 22.5%;
+  border-right: none;
+  border-top: none;
+  border-bottom-left-radius: 80px;
+}
+
+/* Curve connecting Right node down to Left node */
+.node-row.right::before {
+  right: 22.5%;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 80px;
+}
+
+/* Hide connector for the very last item (which is first in DOM due to column-reverse) */
+.node-row:first-child::before {
+  display: none;
+}
+
+/* --- Final Treasure Styling (Day 5 end) --- */
+.node-row.final-treasure .temple-icon {
+  width: 150px;
+  /* Much Bigger for finale */
+  filter: drop-shadow(0 0 25px var(--color-gold));
+}
+
+.node-row.final-treasure .temple-name {
+  font-family: var(--font-titles);
+  font-size: 1.4rem;
+  color: #5a3a1a;
 }

@@ -1,13 +1,197 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  /* THEME PALETTE */
+  --color-parchment: #f0e2c0;
+  --color-ink-dark: #4a3c28;
+  --color-antique-gold: #c5a059;
+  /* Muted Antique Gold */
+  --color-brown-light: #8b6c42;
+  --color-border-subtle: #a68b6c;
+
+  /* MAPPING TO GENERIC TOKENS */
+  --primary: var(--color-ink-dark);
+  /* Main action color */
+  --primary-accent: var(--color-antique-gold);
+  /* Highlights */
+  --text-main: var(--color-ink-dark);
+  --text-muted: #6b5a40;
+  --bg-body: var(--color-parchment);
+
+  --font-titles: 'Cinzel Decorative', cursive;
+  --font-body: 'Lora', serif;
+
+  /* Card/Panel Styles */
+  --panel-bg: rgba(253, 246, 227, 0.85);
+  /* Slightly warmer/lighter parchment tone */
+  --panel-border: 1px solid var(--color-border-subtle);
+  /* Thinner, subtler border */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background-color: var(--color-parchment);
+  /* Global Background Image */
+  background-image: url('./assets/parchment_bg.png');
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1 {
+  font-family: var(--font-titles);
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-body);
+  /* Changed from Decorative to Body font for readability */
+  color: var(--primary);
+  font-weight: bold;
+  text-transform: none;
+  /* Removed uppercase enforcement for subheaders */
+  letter-spacing: normal;
+}
+
+p,
+span,
+div,
+label {
+  font-family: var(--font-body);
+}
+
+/* Inputs & Forms */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--color-brown-light);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-ink-dark);
+  outline: none;
+  transition: all 0.2s;
+}
+
+input:focus {
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 8px rgba(139, 108, 66, 0.3);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-brown-light), var(--color-ink-dark));
+  color: #f0e2c0;
+  /* Parchment cream instead of gold/yellow */
+  font-family: var(--font-titles);
+  font-weight: bold;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--primary-accent);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.5);
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 12px rgba(74, 60, 40, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--color-brown-light);
+  color: var(--color-brown-light);
+  font-family: var(--font-titles);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Reusable Panels (replacing glass-panel logic with parchment card logic) */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(5px);
+  border: var(--panel-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1), inset 0 0 20px rgba(139, 108, 66, 0.1);
+}
+
+/* Layout Utilities */
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1rem;
+  padding-bottom: 100px;
+  /* Space for nav */
+  height: 100%;
+}
+
+.full-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hide Google Translate Popups - AGGRESSIVE */
+iframe.goog-te-banner-frame {
+  display: none !important;
+}
+
+body {
+  top: 0px !important;
+}
+
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.goog-tooltip {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.goog-tooltip:hover {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+font {
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
